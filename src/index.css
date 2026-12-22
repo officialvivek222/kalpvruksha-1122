@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bone text-ink font-body;
+  }
+  ::selection {
+    @apply bg-turmeric/60 text-ink;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-chilli px-7 py-3.5 text-sm font-semibold tracking-wide text-bone transition-colors duration-200 hover:bg-chillideep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chilli;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-ink/25 px-7 py-3.5 text-sm font-semibold tracking-wide text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-bone/40 px-7 py-3.5 text-sm font-semibold tracking-wide text-bone transition-colors duration-200 hover:border-bone hover:bg-bone hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone;
+  }
+}
+
+/* Dotted leader between dish name and price */
+.dot-leader {
+  flex: 1 1 auto;
+  margin: 0 0.6rem;
+  border-bottom: 2px dotted rgba(20, 20, 20, 0.28);
+  transform: translateY(-4px);
+  min-width: 1.5rem;
+}
+.on-dark .dot-leader,
+.dot-leader.on-dark {
+  border-bottom-color: rgba(239, 235, 227, 0.35);
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .print-show {
+    display: block !important;
+  }
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-x 36s linear infinite;
+  will-change: transform;
+}
+
+/* Hide scrollbar for drag rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Large Marathi name in the footer: rests dim, then glows gold, green and red in turn.
+   Colours are solid because see-through colours show the joins between the letters. */
+@keyframes footer-name-glow {
+  0%,
+  12%,
+  34%,
+  46%,
+  67%,
+  79%,
+  100% {
+    color: #2e2d2a;
+  }
+  20%,
+  26% {
+    color: #e2a93b;
+  }
+  54%,
+  59% {
+    color: #6f9a5b;
+  }
+  87%,
+  92% {
+    color: #c8402b;
+  }
+}
+.footer-name {
+  color: #2e2d2a;
+  animation: footer-name-glow 15s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-name {
+    animation: none;
+    color: #e2a93b;
+  }
+}
